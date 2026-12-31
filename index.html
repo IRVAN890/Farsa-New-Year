@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Selamat Tahun Baru 2027</title>
+<meta name="claude:search" content="Kartu ucapan Selamat Tahun Baru 2027 dengan unicorn lucu dan kembang api bergerak berwarna pink dan kuning. Pengunjung bisa mengetuk layar untuk menyalakan kembang api.">
+<link href="https://fonts.googleapis.com/css2?family=Lobster+Two:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#2a0b33;color:#fff3f8;font-family:Quicksand,sans-serif;text-align:center;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+main{position:relative;min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;padding:24px}
+h1,#nama{font-family:'Lobster Two',cursive;line-height:1.2;padding:0 .15em;max-width:100%;overflow-wrap:anywhere;
+  background:linear-gradient(90deg,#ff4fa3,#ffe259,#ff8cc6,#ffd000,#ff4fa3);background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:warna 6s linear infinite}
+h1{font-size:clamp(2.6rem,10vw,5.5rem)}
+#nama{font-size:clamp(2rem,8vw,4rem);animation:warna 6s linear infinite,goyang 3s ease-in-out infinite}
+#ucapan{font-size:clamp(1rem,3.5vw,1.3rem);line-height:1.7;max-width:34ch;min-height:8.5em}
+small{opacity:.75}
+.unicorn{width:min(60vw,220px);animation:lompat 1.6s ease-in-out infinite;cursor:pointer}
+.terbang{position:fixed;left:0;width:96px;pointer-events:none;animation:terbang 11s linear infinite both}
+@keyframes lompat{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-24px) rotate(8deg)}}
+@keyframes terbang{0%{transform:translate(110vw,0) rotate(-6deg)}50%{transform:translate(45vw,-30px) rotate(10deg)}100%{transform:translate(-20vw,0) rotate(-6deg)}}
+@media (prefers-reduced-motion:reduce){.unicorn{animation:none}.terbang{display:none}}
+.kaki,.ekor,.mata{transform-box:fill-box}
+.kaki{transform-origin:50% 8%;animation:lari .7s ease-in-out infinite alternate}
+.kaki.b{animation-delay:-.7s}
+.ekor{transform-origin:0 0;animation:kibas .9s ease-in-out infinite alternate}
+.mata{transform-origin:center;animation:kedip 3s infinite}
+@keyframes lari{from{transform:rotate(22deg)}to{transform:rotate(-22deg)}}
+@keyframes kibas{from{transform:rotate(-12deg)}to{transform:rotate(14deg)}}
+@keyframes kedip{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@media (prefers-reduced-motion:reduce){.kaki,.ekor,.mata{animation:none}}
+@keyframes warna{to{background-position:300% 0}}
+@keyframes goyang{50%{transform:translateY(-10px) rotate(-2deg)}}
+@media (prefers-reduced-motion:reduce){h1,#nama{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="langit"></canvas>
+<div class="terbang" style="top:6%" aria-hidden="true"></div>
+<div class="terbang" style="top:82%;animation-delay:5s" aria-hidden="true"></div>
+<main>
+  <div class="unicorn" role="img" aria-label="Unicorn"></div>
+  <h1>Selamat Tahun Baru 2027</h1>
+  <div id="nama"></div>
+  <p id="ucapan"></p>
+  <small>Ketuk layar untuk kembang api dan bintang ✨</small>
+</main>
+<script>
+// ===== GANTI DI SINI =====
+const NAMA = "Raisa Fazila Farsa";
+const UCAPAN = "Semoga di tahun yang baru ini kamu selalu sehat, bahagia, rezekinya lancar, dan semua impianmu satu per satu jadi kenyataan.";
+// =========================
+
+const $ = id => document.getElementById(id);
+$("nama").textContent = NAMA;
+
+// Gambar unicorn
+const UNICORN = '<svg viewBox="0 -4 200 164" width="100%"><g class="ekor" fill="none" stroke-linecap="round" stroke-width="13"><path d="M156 88q38-12 30 32" stroke="#ff4fa3"/><path d="M155 98q26 4 14 36" stroke="#ffe259"/></g><g class="kaki b"><path d="M100 108v38" stroke="#f0d9ee" stroke-width="15" stroke-linecap="round"/><path d="M100 145v4" stroke="#ffd000" stroke-width="15" stroke-linecap="round"/></g><g class="kaki a"><path d="M146 108v38" stroke="#f0d9ee" stroke-width="15" stroke-linecap="round"/><path d="M146 145v4" stroke="#ffd000" stroke-width="15" stroke-linecap="round"/></g><ellipse cx="115" cy="98" rx="48" ry="31" fill="#fff"/><path d="M72 100L60 52l28-14 28 44z" fill="#fff"/><circle cx="78" cy="30" r="12" fill="#ff4fa3"/><circle cx="91" cy="44" r="13" fill="#ffe259"/><circle cx="99" cy="59" r="13" fill="#ff8cc6"/><circle cx="105" cy="75" r="12" fill="#ffd000"/><path d="M72 32L87 10l1 30z" fill="#fff" stroke="#ff8cc6" stroke-width="3"/><ellipse cx="62" cy="52" rx="27" ry="23" fill="#fff"/><ellipse cx="43" cy="61" rx="17" ry="13" fill="#ffd3e8"/><path d="M55 32L46 0l24 29z" fill="#ffd000"/><path d="M51 17l11-4M53 25l13-5" stroke="#fff" stroke-width="2"/><g class="mata"><circle cx="57" cy="47" r="6" fill="#3b0d2e"/><circle cx="55" cy="45" r="2" fill="#fff"/></g><circle cx="66" cy="62" r="5" fill="#ff8cc6" opacity=".7"/><circle cx="37" cy="58" r="2" fill="#b0527f"/><path d="M36 67q7 6 14 0" fill="none" stroke="#3b0d2e" stroke-width="2.5" stroke-linecap="round"/><g class="kaki a"><path d="M84 108v38" stroke="#fff" stroke-width="15" stroke-linecap="round"/><path d="M84 145v4" stroke="#ffd000" stroke-width="15" stroke-linecap="round"/></g><g class="kaki b"><path d="M130 108v38" stroke="#fff" stroke-width="15" stroke-linecap="round"/><path d="M130 145v4" stroke="#ffd000" stroke-width="15" stroke-linecap="round"/></g></svg>';
+document.querySelectorAll('.unicorn,.terbang').forEach(el => el.innerHTML = UNICORN);
+
+// Efek mengetik
+let i = 0;
+(function ketik(){
+  $("ucapan").textContent = UCAPAN.slice(0, ++i);
+  if (i < UCAPAN.length) setTimeout(ketik, 40);
+})();
+
+// Kembang api
+const c = $("langit"), x = c.getContext("2d");
+const warna = ["#ff4fa3","#ff8cc6","#ffe259","#ffd000","#fff3f8"];
+let partikel = [];
+function ukuran(){ c.width = innerWidth; c.height = innerHeight; }
+addEventListener("resize", ukuran); ukuran();
+
+function ledakan(px, py){
+  const w = warna[Math.random()*warna.length|0];
+  for (let n = 0; n < 70; n++){
+    const a = Math.random()*Math.PI*2, v = Math.random()*5+1;
+    partikel.push({x:px, y:py, vx:Math.cos(a)*v, vy:Math.sin(a)*v, hidup:1, w});
+  }
+}
+const acak = () => ledakan(Math.random()*c.width, Math.random()*c.height*.6);
+addEventListener("pointerdown", e => {
+  ledakan(e.clientX, e.clientY);
+  const s = document.createElement("div");
+  s.textContent = ["🌟","💖","🌈","✨"][Math.random()*4|0];
+  s.style.cssText = `position:fixed;left:${e.clientX-20}px;top:${e.clientY-20}px;font-size:2.4rem;pointer-events:none`;
+  document.body.appendChild(s);
+  s.animate([{opacity:1},{transform:"translateY(-120px) rotate(30deg) scale(1.6)",opacity:0}], 1200).onfinish = () => s.remove();
+});
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(acak, 800);
+acak();
+
+(function gambar(){
+  x.fillStyle = "rgba(42,11,51,.22)";
+  x.fillRect(0, 0, c.width, c.height);
+  partikel = partikel.filter(p => p.hidup > 0);
+  for (const p of partikel){
+    p.x += p.vx; p.y += p.vy; p.vy += .04; p.vx *= .98; p.hidup -= .012;
+    x.globalAlpha = Math.max(p.hidup, 0);
+    x.fillStyle = p.w;
+    x.beginPath(); x.arc(p.x, p.y, 2.4, 0, 7); x.fill();
+  }
+  x.globalAlpha = 1;
+  requestAnimationFrame(gambar);
+})();
+</script>
+</body>
+</html>
